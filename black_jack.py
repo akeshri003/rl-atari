@@ -49,6 +49,30 @@ class BlackjackAgent:
         terminated: bool,
         next_obs: tuple[int, int, bool],
     ):
+        """
+        Update Q-values using temporal difference learning (Q-learning).
+        
+        This method implements the Q-learning update rule:
+        Q(s,a) = Q(s,a) + α[r + γ * max_a' Q(s',a') - Q(s,a)]
+        
+        Parameters:
+        -----------
+        obs : tuple[int, int, bool]
+            Current observation (player_sum, dealer_card, usable_ace)
+        action : int
+            Action taken (0=stick, 1=hit)
+        reward : float
+            Reward received from taking the action
+        terminated : bool
+            Whether the episode has terminated
+        next_obs : tuple[int, int, bool]
+            Next observation after taking the action
+            
+        Returns:
+        --------
+        None
+            Updates the Q-values in-place and stores training error
+        """
         future_q_value = (not terminated) * np.max(self.q_values[next_obs])
 
         target = reward + self.discount_factor * future_q_value
