@@ -1,0 +1,5 @@
+gym_venv/
+
+cartpole-DeepQN/runs/
+cartpole-DeepQN/__pycache__
+cartpole-DeepQN/saved_models/
